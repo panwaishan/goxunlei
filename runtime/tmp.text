@@ -1,0 +1,10 @@
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  914G  311G  558G   36% /
+devtmpfs        4.0M     0  4.0M    0% /dev
+tmpfs            16G   26M   16G    1% /dev/shm
+efivarfs        128K   58K   66K   47% /sys/firmware/efi/efivars
+tmpfs           6.2G  2.1M  6.2G    1% /run
+none            1.0M     0  1.0M    0% /run/credentials/systemd-journald.service
+tmpfs            16G  1.5G   15G   10% /tmp
+/dev/nvme0n1p1  2.0G  175M  1.9G    9% /efi
+tmpfs           3.1G   92K  3.1G    1% /run/user/1000
