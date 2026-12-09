@@ -1,0 +1,21 @@
+pkgbase = goxunlei
+	pkgdesc = Download manager powered by the official Xunlei kernel (magnet / BT / HTTP / FTP / ed2k) with a web UI
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/panwaishan/goxunlei
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = alsa-lib
+	depends = cups
+	depends = dbus-glib
+	depends = glycin
+	depends = gtk2
+	depends = libxss
+	depends = libxtst
+	depends = nss
+	options = !strip
+	options = !debug
+	source = https://github.com/panwaishan/goxunlei/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 82af629cc4c52ee6f7548c391dcbe4d795023f213e665ca5afccf71eef0b152e
+
+pkgname = goxunlei

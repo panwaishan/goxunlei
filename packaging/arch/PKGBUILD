@@ -13,7 +13,7 @@ license=('LicenseRef-custom')
 depends=('alsa-lib' 'cups' 'dbus-glib' 'glycin' 'gtk2' 'libxss' 'libxtst' 'nss')
 options=('!strip' '!debug')
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')  # 打 tag 后在 main 分支回填实际校验和
+sha256sums=('82af629cc4c52ee6f7548c391dcbe4d795023f213e665ca5afccf71eef0b152e')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
