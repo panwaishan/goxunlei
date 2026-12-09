@@ -1,0 +1,43 @@
+# Maintainer: panwaishan <panwaishan@users.noreply.github.com>
+# 构建：cd packaging/arch && makepkg -si
+# 说明：gtk2 已从 Arch 官方仓库移入 AUR；GitHub Release 同时提供
+#       预编译的 gtk2 与 goxunlei 包，可直接 pacman -U 安装。
+
+pkgname=goxunlei
+pkgver=1.0.2
+pkgrel=1
+pkgdesc="Download manager powered by the official Xunlei kernel (magnet / BT / HTTP / FTP / ed2k) with a web UI"
+arch=('x86_64')
+url="https://github.com/panwaishan/goxunlei"
+license=('LicenseRef-custom')
+depends=('alsa-lib' 'cups' 'dbus-glib' 'glycin' 'gtk2' 'libxss' 'libxtst' 'nss')
+options=('!strip' '!debug')
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')  # 打 tag 后在 main 分支回填实际校验和
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+
+  # 主程序装入 /opt（只读），运行数据由 start.sh 写入 XDG 数据目录
+  install -dm755 "$pkgdir/opt/$pkgname"
+  cp -a app runtime start.sh stop.sh README.md "$pkgdir/opt/$pkgname/"
+
+  # 用系统 gtk2 / dbus-glib / cups 替代随包携带的 syslibs
+  rm -rf "$pkgdir/opt/$pkgname/runtime/syslibs"
+  rm -f "$pkgdir/opt/$pkgname/runtime/tmp.text"
+
+  # 启动包装器：将运行数据指向 XDG 数据目录
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/$pkgname" <<-EOF
+	#!/bin/sh
+	export XUNLEI_HOME="\${XDG_DATA_HOME:-\$HOME/.local/share}/$pkgname"
+	exec /opt/$pkgname/start.sh "\$@"
+	EOF
+
+  # 桌面集成
+  install -Dm644 app/static/icon.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
+  install -Dm644 gxunlei.desktop \
+    "$pkgdir/usr/share/applications/$pkgname.desktop"
+  install -Dm644 README.md \
+    "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

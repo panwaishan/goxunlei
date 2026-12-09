@@ -15,14 +15,23 @@
 
 ## 安装使用
 
-### Arch Linux（AUR）
+### Arch Linux（预编译包）
+
+项目未发布到 AUR（AUR 暂停新账户注册），Release 提供预编译包直接安装：
 
 ```bash
-yay -S goxunlei        # 或 paru -S goxunlei
+# gtk2 已从官方仓库移入 AUR，Release 一并提供了预编译包
+sudo pacman -U \
+  https://github.com/panwaishan/goxunlei/releases/download/v1.0.2/gtk2-2.24.33-5-x86_64.pkg.tar.zst \
+  https://github.com/panwaishan/goxunlei/releases/download/v1.0.2/goxunlei-1.0.2-1-x86_64.pkg.tar.zst
+
 gxunlei                # 启动并打开管理界面
 ```
 
 安装后程序位于 `/opt/gxunlei`，运行数据位于 `~/.local/share/gxunlei/`。
+
+若已用 AUR helper 装过 `gtk2`（`yay -S gtk2`），则只需第二条 `pacman -U`。
+也可自行构建：在 `packaging/arch/` 目录执行 `makepkg -si`。
 
 ### 从源码运行
 
@@ -75,13 +84,13 @@ goxunlei/
 │   ├── daemon.js          # 守护进程：加载迅雷内核 + 本地 HTTP API
 │   └── static/            # 网页界面（单文件，无外部依赖）
 ├── runtime/               # 迅雷官方下载内核（已移除 GUI 界面，仅保留引擎，免安装）
-│   └── syslibs/           # 便携方式补齐的 gtk2 / dbus-glib / cups 运行库（AUR 包使用系统库，不含此目录）
+│   └── syslibs/           # 便携方式补齐的 gtk2 / dbus-glib / cups 运行库（打包安装版使用系统库，不含此目录）
 ├── data/                  # 运行数据（首次启动自动生成：配置、任务、种子、内核数据库）
 ├── logs/daemon.log        # 守护进程日志（自动生成）
 └── README.md
 ```
 
-打包安装（AUR `goxunlei`）时，程序只读安装在 `/opt/gxunlei`，运行数据写入
+打包安装（预编译包 / `packaging/arch/`）时，程序只读安装在 `/opt/gxunlei`，运行数据写入
 `~/.local/share/gxunlei/`（可通过环境变量 `XUNLEI_HOME` 覆盖，`XUNLEI_RUNTIME_DIR` 覆盖内核目录）。
 
 ## 配置文件 `data/config.json`
@@ -138,7 +147,8 @@ HTTP 直链、以及迅雷云端有缓存的热门资源不受此影响。官方
 已移除（`runtime/` 中只保留下载内核引擎，删除了官方客户端界面）。因此系统里没有可启动的迅雷 GUI，也没有可卸载的迅雷软件包；下载台使用的引擎与官方完全一致，功能不受影响。
 
 **Q: 如何完全卸载？**
-AUR 安装：`./stop.sh` 后 `sudo pacman -R goxunlei`，再删除 `~/.local/share/gxunlei/`。
+预编译包安装：先 `/opt/goxunlei/stop.sh` 停止引擎，再 `sudo pacman -R goxunlei`，
+最后删除 `~/.local/share/gxunlei/`。
 源码方式：`./stop.sh`，删除本目录及桌面快捷方式文件即可。
 
 ---
