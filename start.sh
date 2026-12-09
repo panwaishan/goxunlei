@@ -17,7 +17,7 @@ is_running() {
 }
 
 if ! is_running; then
-  export LD_LIBRARY_PATH="$DIR/runtime:$DIR/runtime/syslibs/usr/lib:$DIR/runtime/syslibs/lib:${LD_LIBRARY_PATH:-}"
+  export LD_LIBRARY_PATH="$DIR/runtime${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
   nohup env ELECTRON_RUN_AS_NODE=1 "$DIR/runtime/thunder" "$DIR/app/daemon.js" >>"$XUNLEI_HOME/logs/daemon.log" 2>&1 &
   echo $! > "$XUNLEI_HOME/logs/daemon.pid"
   echo "正在启动下载引擎…"
