@@ -1,7 +1,8 @@
 /**
- * 迅雷下载台 - 本地守护进程
+ * GoXunlei - 本地守护进程
  * 直接驱动迅雷官方内核 (libxl_thunder_sdk + ThunderKernel.node)
  * 运行方式: ELECTRON_RUN_AS_NODE=1 runtime/thunder app/daemon.js
+ * 环境变量: XUNLEI_HOME 数据/日志目录, XUNLEI_RUNTIME_DIR 内核目录
  */
 'use strict';
 
@@ -14,10 +15,14 @@ const { exec } = require('child_process');
 
 const APP_DIR = __dirname;
 const ROOT = path.dirname(APP_DIR);
-const RUNTIME = path.join(ROOT, 'runtime');
-const DATA = path.join(ROOT, 'data');
+/* 打包安装（如 /opt/gxunlei）时目录只读，运行时数据通过环境变量重定向：
+ *   XUNLEI_HOME          数据与日志的存放根目录（默认安装目录本身）
+ *   XUNLEI_RUNTIME_DIR   内核运行时目录（默认 <安装目录>/runtime） */
+const RUNTIME = process.env.XUNLEI_RUNTIME_DIR || path.join(ROOT, 'runtime');
+const HOME_DIR = process.env.XUNLEI_HOME || ROOT;
+const DATA = path.join(HOME_DIR, 'data');
 const TORRENT_DIR = path.join(DATA, 'torrents');
-const LOG_DIR = path.join(ROOT, 'logs');
+const LOG_DIR = path.join(HOME_DIR, 'logs');
 const LOG_FILE = path.join(LOG_DIR, 'daemon.log');
 const CONFIG_FILE = path.join(DATA, 'config.json');
 const TASKS_FILE = path.join(DATA, 'tasks.json');

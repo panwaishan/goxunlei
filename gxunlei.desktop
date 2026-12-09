@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=迅雷下载台
-Name[zh_CN]=迅雷下载台
+Name=GoXunlei
+Name[zh_CN]=GoXunlei
 Comment=基于迅雷官方内核的 BT / 磁力 / HTTP 下载工具
-Exec=@DIR@/start.sh
-Icon=@DIR@/app/static/icon.svg
+Exec=gxunlei
+Icon=goxunlei
 Terminal=false
 Categories=Network;FileTransfer;
 Keywords=thunder;xunlei;bt;magnet;download;

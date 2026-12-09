@@ -1,7 +1,7 @@
-# 迅雷下载台 (Xunlei Download Station)
+# GoXunlei
 
 一个以**迅雷官方下载内核**为引擎的本地下载应用，支持 **磁力链接 / BT 种子 / HTTP / FTP / ed2k**。
-无需安装系统软件包，全部文件都在本目录内，通过浏览器管理任务。
+无窗口后台进程，通过浏览器管理任务。
 
 - 管理界面：<http://127.0.0.1:23456/>
 - 引擎：迅雷官方 Linux 客户端（1.0.0.5）自带的 `libxl_thunder_sdk.so` + `ThunderKernel.node`
@@ -15,19 +15,31 @@
 
 ## 安装使用
 
+### Arch Linux（AUR）
+
 ```bash
-git clone https://github.com/<你的用户名>/xunlei-download-station.git
-cd xunlei-download-station
+yay -S goxunlei        # 或 paru -S goxunlei
+gxunlei                # 启动并打开管理界面
+```
+
+安装后程序位于 `/opt/gxunlei`，运行数据位于 `~/.local/share/gxunlei/`。
+
+### 从源码运行
+
+```bash
+git clone https://github.com/panwaishan/goxunlei.git
+cd goxunlei
 ./start.sh        # 启动并自动打开管理界面
 ```
 
-停止：`./stop.sh`。首次启动会自动创建 `data/` 目录，默认下载保存路径为 `~/迅雷下载`，
+停止：`./stop.sh`。首次启动会自动创建 `data/` 目录，默认下载保存路径为 `~/Downloads`，
 可在界面右上角「设置」中修改。
 
-### 注册桌面快捷方式（可选）
+### 注册桌面快捷方式（源码方式，可选）
 
 ```bash
-sed "s|@DIR@|$PWD|g" xunlei-download.desktop.in > ~/.local/share/applications/xunlei-download.desktop
+mkdir -p ~/.local/share/applications
+cp gxunlei.desktop ~/.local/share/applications/
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 ```
 
@@ -35,7 +47,7 @@ update-desktop-database ~/.local/share/applications 2>/dev/null || true
 
 ```bash
 mkdir -p ~/.config/autostart
-cp ~/.local/share/applications/xunlei-download.desktop ~/.config/autostart/
+cp ~/.local/share/applications/gxunlei.desktop ~/.config/autostart/
 ```
 
 ## 功能
@@ -56,17 +68,21 @@ cp ~/.local/share/applications/xunlei-download.desktop ~/.config/autostart/
 ## 目录结构
 
 ```
-xunlei-download-station/
+goxunlei/
 ├── start.sh / stop.sh     # 启动 / 停止脚本
+├── gxunlei.desktop        # 桌面快捷方式模板
 ├── app/
 │   ├── daemon.js          # 守护进程：加载迅雷内核 + 本地 HTTP API
 │   └── static/            # 网页界面（单文件，无外部依赖）
 ├── runtime/               # 迅雷官方下载内核（已移除 GUI 界面，仅保留引擎，免安装）
-│   └── syslibs/           # 便携方式补齐的 gtk2 / dbus-glib / cups 运行库
+│   └── syslibs/           # 便携方式补齐的 gtk2 / dbus-glib / cups 运行库（AUR 包使用系统库，不含此目录）
 ├── data/                  # 运行数据（首次启动自动生成：配置、任务、种子、内核数据库）
 ├── logs/daemon.log        # 守护进程日志（自动生成）
 └── README.md
 ```
+
+打包安装（AUR `goxunlei`）时，程序只读安装在 `/opt/gxunlei`，运行数据写入
+`~/.local/share/gxunlei/`（可通过环境变量 `XUNLEI_HOME` 覆盖，`XUNLEI_RUNTIME_DIR` 覆盖内核目录）。
 
 ## 配置文件 `data/config.json`
 
@@ -122,7 +138,8 @@ HTTP 直链、以及迅雷云端有缓存的热门资源不受此影响。官方
 已移除（`runtime/` 中只保留下载内核引擎，删除了官方客户端界面）。因此系统里没有可启动的迅雷 GUI，也没有可卸载的迅雷软件包；下载台使用的引擎与官方完全一致，功能不受影响。
 
 **Q: 如何完全卸载？**
-`./stop.sh`，删除本目录，再删除 `~/.local/share/applications/xunlei-download.desktop`（如果创建过）即可。
+AUR 安装：`./stop.sh` 后 `sudo pacman -R goxunlei`，再删除 `~/.local/share/gxunlei/`。
+源码方式：`./stop.sh`，删除本目录及桌面快捷方式文件即可。
 
 ---
 

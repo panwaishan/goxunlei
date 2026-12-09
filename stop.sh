@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# 迅雷下载台 - 停止脚本
+# GoXunlei - 停止脚本
 set -u
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PIDFILE="$DIR/logs/daemon.pid"
+: "${XUNLEI_HOME:=${XDG_DATA_HOME:-$HOME/.local/share}/goxunlei}"
+PIDFILE="$XUNLEI_HOME/logs/daemon.pid"
 
 kill_daemon() {
   local pid="$1"
