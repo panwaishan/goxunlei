@@ -9,3 +9,9 @@ logs/
 
 # 系统文件
 .DS_Store
+
+# makepkg 构建产物
+*.pkg.tar.zst
+*.pkg.tar.xz
+pkg/
+src/
